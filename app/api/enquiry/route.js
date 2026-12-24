@@ -26,18 +26,17 @@ export async function POST(req) {
     return Response.json({ ok: false }, { status: 422 });
   }
 
-  const body = [
-    "name",
-    "email",
-    "biz",
-    "type",
-    "loc",
-    "phone",
-    "interest",
-    "msg",
-  ]
-    .map((k) => `${k}: ${s(d[k])}`)
-    .join("\n");
+const body = [
+  `Name: ${s(d.name).trim() || "Not provided"}`,
+  `Email: ${s(d.email).trim()}`,
+  `Business Name: ${s(d.biz).trim()}`,
+  `Business Type: ${s(d.type).trim() || "Not provided"}`,
+  `Number of Locations: ${s(d.loc).trim() || "Not provided"}`,
+  `Phone Number: ${s(d.phone).trim() || "Not provided"}`,
+  `Area of Interest: ${s(d.interest).trim() || "Not provided"}`,
+  `Message: ${s(d.msg).trim() || "No additional message provided"}`
+].join("\n");
+
 
   const {
     RESEND_API_KEY: key,
